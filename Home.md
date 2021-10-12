@@ -1,4 +1,4 @@
-This project turns the Raspberry Pi Pico into a USB I/O Board.
+This project turns the [Raspberry Pi Pico](https://www.raspberrypi.com/products/raspberry-pi-pico/) into a USB I/O Board.
 
 It implements the parts of the DLN protocol used in the Linux drivers that targets the [DLN-2 USB-I2C/SPI/GPIO Adapter](https://diolan.com/dln-2):
 
