@@ -27,5 +27,5 @@ Note: ff is VENDOR class interface
 Show the added id:
 ```bash
 $ cat /sys/bus/usb/drivers/dln2/new_id
-16d0 10a9 ff
+1d50 6170 ff
 ```
