@@ -29,3 +29,84 @@ Show the added id:
 $ cat /sys/bus/usb/drivers/dln2/new_id
 1d50 6170 ff
 ```
+
+# Functions
+
+All pins except GP0, GP1 (debug uart) and GP17 (SPI CS) can be used as GPIOS as long as the alternate function is not in use.
+
+## GPIO
+
+The board LED controlled by GP25 is treated differently than the other gpios and is kept as an OUTPUT also after the gpio is released.
+
+Example:
+```bash
+$ sudo apt install gpiod
+
+$ gpiodetect
+gpiochip0 [pinctrl-bcm2711] (58 lines)
+gpiochip1 [raspberrypi-exp-gpio] (8 lines)
+gpiochip2 [dln2] (29 lines)
+
+# Board LED
+$ gpioset dln2 25=1
+$ gpioset dln2 25=0
+
+# Read pin
+$ gpioget dln2 12
+
+# Monitor pin
+$ gpiomon dln2 12
+event: FALLING EDGE offset: 12 timestamp: [    9041.005754092]
+event:  RISING EDGE offset: 12 timestamp: [    9041.721137181]
+
+```
+
+
+## ADC
+
+The Pico has a 12-bit ADC, but this is reduced to 10-bit to match the Linux driver.
+
+Example:
+```bash
+$ sudo cat /sys/bus/iio/devices/iio\:device0/in_voltage{0,1,2}_raw
+1
+163
+171
+
+$ sudo iio_readdev -b1 -s1 iio:device0 | xxd
+WARNING: High-speed mode not enabled
+00000000: 0200 a900 ac00 0000 a4d9 58b6 a210 ad16  ..........X.....
+
+$ sudo iio_readdev -b1 -s1 iio:device0 voltage0 voltage1 voltage2 timestamp | xxd
+WARNING: High-speed mode not enabled
+00000000: 0300 a700 aa00 0000 70a8 2e9c b010 ad16  ........p.......
+
+```
+
+## I2C
+
+The DLN protocol supports [Repeated Start](http://dlnware.com/dll/Repeated-START-Sr-Condition), but the [Linux driver](https://elixir.bootlin.com/linux/latest/C/ident/dln2_i2c_xfer) does not implement it. It will do Start-Stop on multi message transfers.
+
+
+## UART
+
+This is currently used for development debug output.
+
+
+# DLN-2 info
+
+The schematics shows the DLN-2 as a [LPC1343FBD48](https://www.nxp.com/docs/en/data-sheet/LPC1311_13_42_43.pdf):
+
+- 32kB flash and 8kB SRAM
+- 8 ch 10-bit ADC
+- 1 I2C bus
+- 1 SPI interface
+- USB device controller (Full-speed 12Mbit/s)
+- First release date for datasheet: 20091211
+
+Links:
+
+- [DLN-2 USB-I2C/SPI/GPIO Adapter](https://diolan.com/dln-2)
+- [Schematic](http://dlnware.com/sites/dlnware.com/files/downloads/dln-2-schematics.pdf)
+- [Programmer's Reference Manual](https://diolan.com/media/wysiwyg/downloads/dln-api-manual.pdf)
+- [C/C++ API](http://dlnware.com/dll/api)
