@@ -8,6 +8,30 @@ It implements the parts of the DLN protocol used in the Linux drivers that targe
 - [drivers/iio/adc/dln2-adc.c](https://elixir.bootlin.com/linux/latest/source/drivers/iio/adc/dln2-adc.c)
 - [drivers/spi/spi-dln2.c](https://elixir.bootlin.com/linux/latest/source/drivers/spi/spi-dln2.c)
 
+## Linux kernel
+
+The following patches might be necessary depending on use case:
+
+- [gpio: dln2: Fix interrupts when replugging the device](https://lore.kernel.org/linux-gpio/20211018112201.25424-1-noralf@tronnes.org/T/#u)
+- [mfd: dln2: Add cell for initializing DLN2 ADC](https://lore.kernel.org/lkml/20211018112541.25466-1-noralf@tronnes.org/T/#u)
+- [iio: dln2-adc: Fix lockdep complaint](https://lore.kernel.org/linux-iio/20211018113731.25723-1-noralf@tronnes.org/T/#u)
+
+#### Raspberry Pi OS
+
+The driver is not enabled in the official Pi kernel so the following has to be added:
+```bash
+$ sudo modprobe configs
+$ zgrep DLN2 /proc/config.gz
+CONFIG_I2C_DLN2=m
+CONFIG_SPI_DLN2=m
+CONFIG_GPIO_DLN2=m
+CONFIG_MFD_DLN2=m
+CONFIG_DLN2_ADC=m
+```
+
+The above mentioned patches will eventually be added to this kernel through the stable releases.
+
+
 ## UDEV
 
 It's necessary to add the USB ID 1d50:6170 to the Linux driver. This can be done with the help of a UDEV rule.
