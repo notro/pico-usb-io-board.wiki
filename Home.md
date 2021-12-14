@@ -14,7 +14,7 @@ The following patches might be necessary depending on use case:
 
 - [gpio: dln2: Fix interrupts when replugging the device](https://lore.kernel.org/linux-gpio/20211018112201.25424-1-noralf@tronnes.org/T/#u)
 - [mfd: dln2: Add cell for initializing DLN2 ADC](https://lore.kernel.org/lkml/20211018112541.25466-1-noralf@tronnes.org/T/#u) (now in [5.16](https://github.com/torvalds/linux/commit/313c84b5ae4104e48c661d5d706f9f4c425fd50f), [5.15.3](https://cdn.kernel.org/pub/linux/kernel/v5.x/ChangeLog-5.15.3) and [5.10.80](https://cdn.kernel.org/pub/linux/kernel/v5.x/ChangeLog-5.10.80))
-- [iio: dln2-adc: Fix lockdep complaint](https://lore.kernel.org/linux-iio/20211018113731.25723-1-noralf@tronnes.org/T/#u)
+- [iio: dln2-adc: Fix lockdep complaint](https://lore.kernel.org/linux-iio/20211018113731.25723-1-noralf@tronnes.org/T/#u) (now in [5.16](https://github.com/torvalds/linux/commit/59f92868176f191eefde70d284bdfc1ed76a84bc) and stable releases)
 
 #### Raspberry Pi OS
 
