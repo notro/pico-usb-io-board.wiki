@@ -1,6 +1,8 @@
 In order to use the board with kernel drivers, the kernel needs to know about the devices that are connected.
 
-The Multifunction Devices kernel subsystem offers two ways to add such devices:
+For SPI there's no easy way to do this like it is for the other busses the board supports (see [tests](https://github.com/notro/pico-usb-io-board/tree/main/tests) for how it's done).
+
+The Multifunction Devices kernel subsystem offers two ways to add such SPI devices:
 - Device Tree
 - ACPI
 
@@ -8,7 +10,7 @@ The Multifunction Devices kernel subsystem offers two ways to add such devices:
 
 However of_compatible is not set, so Device Tree is not supported.
 
-The following is my hack to make it work for SPI and some notes I've made along the way. I used this for the [spi test](https://github.com/notro/pico-usb-io-board/blob/main/tests/test_spi.py).
+The following is my hack to make it work for SPI and some notes I've made along the way.
 
 The notes have been resurrected from various files 10 months after the fact so don't expect it to work for your use case as-is. The work was done on the downstream Raspberry Pi kernel version 5.10.63.
 
