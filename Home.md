@@ -8,6 +8,12 @@ It implements the USB protocol used in the DLN-2 Linux drivers:
 - [drivers/iio/adc/dln2-adc.c](https://elixir.bootlin.com/linux/latest/source/drivers/iio/adc/dln2-adc.c)
 - [drivers/spi/spi-dln2.c](https://elixir.bootlin.com/linux/latest/source/drivers/spi/spi-dln2.c)
 
+## Alternative projects
+
+- https://github.com/Nicolai-Electronics/rp2040-i2c-interface ([hackaday](https://hackaday.com/2022/10/31/need-an-usb-i2c-adapter-use-your-pico/))
+- https://github.com/Noltari/pico-uart-bridge
+- https://github.com/JoeSc/pico-sexa-uart-bridge
+
 ## Linux kernel
 
 The following patches might be necessary depending on use case:
