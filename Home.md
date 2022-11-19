@@ -35,9 +35,6 @@ CONFIG_MFD_DLN2=m
 CONFIG_DLN2_ADC=m
 ```
 
-The above mentioned patches will eventually be added to this kernel through the stable releases.
-
-
 ## UDEV
 
 It's necessary to add the USB ID 1d50:6170 to the Linux driver. This can be done with the help of a UDEV rule.
