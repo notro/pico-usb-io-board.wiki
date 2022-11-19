@@ -1,6 +1,6 @@
 This project turns the [Raspberry Pi Pico](https://www.raspberrypi.com/products/raspberry-pi-pico/) into a USB I/O Board.
 
-It implements the parts of the DLN protocol used in the Linux drivers that targets the [DLN-2 USB-I2C/SPI/GPIO Adapter](https://diolan.com/dln-2):
+It implements the USB protocol used in the DLN-2 Linux drivers:
 
 - [drivers/mfd/dln2.c](https://elixir.bootlin.com/linux/latest/source/drivers/mfd/dln2.c)
 - [drivers/gpio/gpio-dln2.c](https://elixir.bootlin.com/linux/latest/source/drivers/gpio/gpio-dln2.c)
@@ -109,28 +109,9 @@ WARNING: High-speed mode not enabled
 
 ## I2C
 
-The DLN protocol supports [Repeated Start](http://dlnware.com/dll/Repeated-START-Sr-Condition), but the [Linux driver](https://elixir.bootlin.com/linux/latest/C/ident/dln2_i2c_xfer) does not implement it. It will do Start-Stop on multi message transfers.
+The [Linux driver](https://elixir.bootlin.com/linux/latest/C/ident/dln2_i2c_xfer) does not support Repeated-Start. It will do Start-Stop on multi message transfers.
 
 
 ## UART
 
 This is currently used for development debug output.
-
-
-# DLN-2 info
-
-The schematics shows the DLN-2 as a [LPC1343FBD48](https://www.nxp.com/docs/en/data-sheet/LPC1311_13_42_43.pdf):
-
-- 32kB flash and 8kB SRAM
-- 8 ch 10-bit ADC
-- 1 I2C bus
-- 1 SPI interface
-- USB device controller (Full-speed 12Mbit/s)
-- First release date for datasheet: 20091211
-
-Links:
-
-- [DLN-2 USB-I2C/SPI/GPIO Adapter](https://diolan.com/dln-2)
-- [Schematic](http://dlnware.com/sites/dlnware.com/files/downloads/dln-2-schematics.pdf)
-- [Programmer's Reference Manual](https://diolan.com/media/wysiwyg/downloads/dln-api-manual.pdf)
-- [C/C++ API](http://dlnware.com/dll/api)
