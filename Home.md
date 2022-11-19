@@ -10,7 +10,7 @@ It implements the USB protocol used in the DLN-2 Linux drivers:
 
 ## Alternative projects
 
-- https://github.com/Nicolai-Electronics/rp2040-i2c-interface ([hackaday](https://hackaday.com/2022/10/31/need-an-usb-i2c-adapter-use-your-pico/))
+- https://github.com/Nicolai-Electronics/rp2040-i2c-interface ([hackaday](https://hackaday.com/2022/10/31/need-an-usb-i2c-adapter-use-your-pico/)) (looks like it supports RepeatedStart)
 - https://github.com/Noltari/pico-uart-bridge
 - https://github.com/JoeSc/pico-sexa-uart-bridge
 
