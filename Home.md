@@ -117,4 +117,9 @@ The [Linux driver](https://elixir.bootlin.com/linux/latest/C/ident/dln2_i2c_xfer
 
 ## UART
 
-This is currently used for development debug output.
+There are 2 CDC UARTS avaiable.
+The pins will be set to the UART function on first use and they will stay like that even if the port is closed.
+
+[ModemManager](https://www.freedesktop.org/wiki/Software/ModemManager/) might be a problem if it probes the uart for a modem because it will claim the uart pins making them unusable as a gpio.
+
+Solution: [How to communicate with instruments under Linux](https://www.metrel.si/support/confluence/mpd/en/software-troubleshooting/how-to-communicate-with-instruments-under-linux)
