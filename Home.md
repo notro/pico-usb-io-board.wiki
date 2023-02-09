@@ -59,7 +59,16 @@ $ cat /sys/bus/usb/drivers/dln2/new_id
 
 # Functions
 
-All pins except GP0, GP1 (debug uart) and GP17 (SPI CS) can be used as GPIOS as long as the alternate function is not in use.
+All pins except GP17 (SPI CS) can be used as GPIOS as long as the alternate function is not in use.
+
+The pin config is the same as the Pico reset state:
+```
+Drive strength: 2mA
+Hysteresis:     Enabled (Schmitt trigger mode)
+Slew rate:      Slow
+Drive strength: 4mA
+Pull:           Down (50-80kΩ)
+```
 
 ## GPIO
 
