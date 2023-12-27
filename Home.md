@@ -59,20 +59,29 @@ $ cat /sys/bus/usb/drivers/dln2/new_id
 
 # Functions
 
-All pins except GP17 (SPI CS) can be used as GPIOS as long as the alternate function is not in use.
+All pins except GP17 (SPI CS) can be used as GPIOs as long as the alternate function is not in use (see details further down below).
 
 The pin config is the same as the Pico reset state:
 ```
-Drive strength: 2mA
-Hysteresis:     Enabled (Schmitt trigger mode)
-Slew rate:      Slow
+Output:
 Drive strength: 4mA
+Slew rate:      Slow
+Input:
+Hysteresis:     Enabled (Schmitt trigger mode)
 Pull:           Down (50-80kΩ)
 ```
 
 ## GPIO
 
-The board LED controlled by GP25 is treated differently than the other gpios and is kept as an OUTPUT also after the gpio is released.
+All GPIOs 1 to 28 are fully usable - except for GPIOs 4, 5, 17, 23, 24 and 25, which are treated specially:
+* GPIOs 4 and 5 are allocated as i2c pins as soon as the Linux host sends the DLN2_I2C_ENABLE command during probing.
+* GPIO 17 is allocated as SPI pin as soon as the Linux host sends the DLN2_SPI_SS_MULTI_ENABLE command during probing.
+* GPIO 23 and 24 are not present on the RPi Pico pin header, and are disabled. Accessing them will result in an I/O error on the host.
+* GPIO 25 is connected to the on-board green LED of the Pico, and behaves "sticky", i.e.: it keeps its high/low state even after the GPIO is released (in contrast to the other GPIOs)
+
+If you need to use GPIOs 4, 5 and 17 in our design, make sure the Linux drivers for dln2 i2c and spi are not loaded. The described probing and allocation of the pins as i2c/SPI already happens during plugin of the Pico via USB!
+
+All GPIOs keep their input/output state, even when the GPIO is released on the USB host.
 
 Example:
 ```bash
